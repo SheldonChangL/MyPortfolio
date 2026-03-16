@@ -36,13 +36,22 @@ const Projects = () => {
             colSpan: 'md:col-span-1',
         },
         {
+            nameKey: 'assetyProjectName',
+            descriptionKey: 'assetyProjectDescription',
+            architectureKey: 'assetyProjectArchitecture',
+            technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'SQLCipher', 'Room'],
+            link: 'https://play.google.com/store/apps/details?id=chang.sllj.homeassetkeeper',
+            image: 'https://raw.githubusercontent.com/SheldonChangL/Assety-app/main/sotre_assets/feature_graphic.png',
+            colSpan: 'md:col-span-1',
+        },
+        {
             nameKey: 'portfolioProjectName',
             descriptionKey: 'portfolioProjectDescription',
             architectureKey: 'portfolioProjectArchitecture',
             technologies: ['React', 'Vite', 'Tailwind', 'CI/CD'],
             link: 'https://github.com/sheldonchangl/myportfolio',
             image: portfolioLogo,
-            colSpan: 'md:col-span-3',
+            colSpan: 'md:col-span-2',
         },
     ];
 
