@@ -83,6 +83,9 @@ i18n
                     vigorplusProjectName: 'VigorPlus App',
                     vigorplusProjectDescription: 'An application designed for JET Optoelectronics\' automotive electronic products, allowing users to connect to dashcams for real-time viewing, playback, and settings configuration.',
                     vigorplusProjectArchitecture: 'A native Android application developed in Kotlin with a modularized DVR component. It utilizes VLC for playing RTSP streams, enabling real-time viewing and playback of recorded files.',
+                    assetyProjectName: 'Home Asset Keeper',
+                    assetyProjectDescription: 'A private, offline-first home inventory app. Track assets, warranties, and maintenance logs — with AES-256 encryption and zero internet permission.',
+                    assetyProjectArchitecture: 'A native Android app built with Kotlin and Jetpack Compose. All data is stored in an AES-256 encrypted SQLite database via SQLCipher, with the key secured in the Android Keystore. It uses Room for data persistence, CameraX for photo capture, WorkManager for local warranty and maintenance reminders, and Hilt for dependency injection. The app declares no internet permission, ensuring all data remains exclusively on-device.',
                 }
             },
             zh: {
@@ -156,6 +159,9 @@ i18n
                     vigorplusProjectName: 'VigorPlus App',
                     vigorplusProjectDescription: '專為凱銳光電旗下車用電子產品設計的應用程式，讓使用者能連接行車紀錄器等設備，進行即時影像觀看、回放與設定。',
                     vigorplusProjectArchitecture: '這是一款以 Kotlin 開發的原生 Android 應用程式，並將 DVR 功能模組化。它利用 VLC 播放器來處理 RTSP 串流，實現了即時影像觀看和已錄製檔案的回放功能。',
+                    assetyProjectName: '家庭資產管家',
+                    assetyProjectDescription: '私人、離線優先的家庭物品清單管理 App。追蹤資產、保固與維護記錄，採用 AES-256 加密，完全不需要網路。',
+                    assetyProjectArchitecture: '以 Kotlin 與 Jetpack Compose 開發的原生 Android 應用程式。所有資料儲存於透過 SQLCipher 加密的 AES-256 SQLite 資料庫，金鑰由 Android Keystore 硬體安全模組保護。使用 Room 進行資料持久化、CameraX 拍攝相片、WorkManager 發送本地保固與維護提醒，以及 Hilt 進行依賴注入。本應用程式不宣告任何網路權限，確保所有資料完全保留在裝置上。',
 
                 }
             }
