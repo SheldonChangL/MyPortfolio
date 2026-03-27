@@ -32,11 +32,18 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
             <nav className={`
                 flex items-center gap-1 px-2 py-2 rounded-full transition-all duration-300
-                ${scrolled ? 'bg-zinc-900/80 border border-white/10 shadow-xl backdrop-blur-md' : 'bg-transparent'}
+                ${scrolled ? 'bg-stone-900/80 border border-white/10 shadow-xl backdrop-blur-md' : 'bg-transparent'}
             `}>
                 {/* Home Link / Logo Area */}
-                <a href="#hero" className="px-4 py-2 font-bold text-white hover:text-indigo-400 transition-colors">
-                    SC.
+                <a href="#hero" className="flex items-center gap-2.5 px-3 py-1.5 group transition-all">
+                    {/* Geometric mark */}
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
+                        <rect x="4" y="4" width="20" height="20" rx="4" stroke="#f59e0b" strokeWidth="1.5" className="group-hover:stroke-amber-300 transition-colors"/>
+                        <rect x="7" y="7" width="14" height="14" rx="2" fill="#f59e0b" fillOpacity="0.12" className="group-hover:fill-opacity-20 transition-all"/>
+                        <text x="14" y="18" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontSize="9" fontWeight="700" letterSpacing="0.5" fill="#f5f5f4">SC</text>
+                    </svg>
+                    {/* Wordmark */}
+                    <span className="text-sm font-semibold tracking-widest text-stone-300 group-hover:text-white transition-colors uppercase">Sheldon</span>
                 </a>
 
                 {/* Desktop Nav */}
@@ -50,8 +57,8 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                                 className={`
                                     px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
                                     ${isActive
-                                        ? 'bg-white/10 text-white'
-                                        : 'text-zinc-400 hover:text-white hover:bg-white/5'}
+                                        ? 'bg-amber-500/10 text-amber-300'
+                                        : 'text-stone-400 hover:text-white hover:bg-white/5'}
                                 `}
                             >
                                 {t(item.labelKey)}

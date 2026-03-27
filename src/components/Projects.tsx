@@ -27,6 +27,15 @@ const Projects = () => {
             colSpan: 'md:col-span-2',
         },
         {
+            nameKey: 'koreanReadyProjectName',
+            descriptionKey: 'koreanReadyProjectDescription',
+            architectureKey: 'koreanReadyProjectArchitecture',
+            technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'Hilt'],
+            link: 'https://play.google.com/store/apps/details?id=chang.sllj.koreanready',
+            image: '/korean-ready-icon.png',
+            colSpan: 'md:col-span-1',
+        },
+        {
             nameKey: 'vigorplusProjectName',
             descriptionKey: 'vigorplusProjectDescription',
             architectureKey: 'vigorplusProjectArchitecture',
@@ -51,19 +60,19 @@ const Projects = () => {
             technologies: ['React', 'Vite', 'Tailwind', 'CI/CD'],
             link: 'https://github.com/sheldonchangl/myportfolio',
             image: portfolioLogo,
-            colSpan: 'md:col-span-2',
+            colSpan: 'md:col-span-1',
         },
     ];
 
     return (
-        <section id="projects" className="py-24 bg-zinc-950/50">
+        <section id="projects" className="py-24 bg-[#1a1614]">
             <div className="container mx-auto px-6">
                 <div className="flex flex-col md:flex-row justify-between items-end mb-16">
                     <div>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                             {t('projects')}
                         </h2>
-                        <p className="text-zinc-400 max-w-xl">
+                        <p className="text-stone-400 max-w-xl">
                             Selected works showcasing full-stack capabilities and system architecture design.
                         </p>
                     </div>
@@ -78,11 +87,11 @@ const Projects = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`
-                                group relative overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-800 
-                                hover:border-indigo-500/50 transition-all duration-300 ${project.colSpan}
+                                group relative overflow-hidden rounded-2xl bg-stone-900 border border-stone-800
+                                hover:border-amber-500/50 transition-all duration-300 ${project.colSpan}
                             `}
                         >
-                            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent z-10" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent z-10" />
 
                             {/* Image Background with Zoom Effect */}
                             <img
@@ -102,7 +111,7 @@ const Projects = () => {
                                         </div>
                                     </div>
 
-                                    <p className="text-zinc-300 mb-4 line-clamp-2 group-hover:line-clamp-none transition-all">
+                                    <p className="text-stone-300 mb-4 line-clamp-2 group-hover:line-clamp-none transition-all">
                                         {t(project.descriptionKey)}
                                     </p>
 
