@@ -10,7 +10,7 @@ export interface PortfolioProject {
 }
 
 export const contact = {
-  email: 'ebscream4me@gmail.com',
+  email: 'sheldonlikescats@gmail.com',
   // Phone intentionally not rendered: 0905-560-308
 };
 
@@ -76,30 +76,6 @@ export const productProjects: PortfolioProject[] = [
     technologies: ['Android', 'Kotlin', 'SQLCipher', 'Room'],
     link: 'https://play.google.com/store/apps/details?id=chang.sllj.homeassetkeeper',
     visual: 'product',
-  },
-  {
-    id: 'self-kvm',
-    nameKey: 'selfKvmProjectName',
-    descriptionKey: 'selfKvmProjectDescription',
-    technologies: ['Rust', 'Tauri', 'TCP / TLS', 'TypeScript'],
-    link: 'https://github.com/SheldonChangL/Self-KVM',
-    visual: 'systems',
-  },
-  {
-    id: 'stock-tracker',
-    nameKey: 'stockTrackerProjectName',
-    descriptionKey: 'stockTrackerProjectDescription',
-    technologies: ['Python', 'SQLite', 'Textual', 'Multi-source Data'],
-    link: 'https://github.com/SheldonChangL/StockTracker',
-    visual: 'data',
-  },
-  {
-    id: 'edge-ai-map',
-    nameKey: 'edgeAiProjectName',
-    descriptionKey: 'edgeAiProjectDescription',
-    technologies: ['TypeScript', 'Edge AI', 'Automotive', 'Research'],
-    link: 'https://github.com/SheldonChangL/edge-ai-automotive-product-map',
-    visual: 'automotive',
   },
   {
     id: 'portfolio',

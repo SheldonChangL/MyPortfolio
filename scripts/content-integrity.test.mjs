@@ -17,6 +17,10 @@ const source = [
   }
 }).join('\n');
 
+const contentSource = readFileSync(new URL('../src/content.ts', import.meta.url), 'utf8');
+const navbarSource = readFileSync(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8');
+const projectsSource = readFileSync(new URL('../src/components/Projects.tsx', import.meta.url), 'utf8');
+
 test('keeps the verified manager title and promotion date', () => {
   assert.match(source, /Software Engineering Manager/);
   assert.match(source, /2026-07/);
@@ -45,7 +49,27 @@ test('preserves the three AMI projects', () => {
 });
 
 test('shows email while keeping the phone number out of rendered contact data', () => {
-  assert.match(source, /ebscream4me@gmail\.com/);
+  assert.match(source, /sheldonlikescats@gmail\.com/);
+  assert.doesNotMatch(source, /ebscream4me@gmail\.com/);
   assert.match(source, /Phone intentionally not rendered/);
   assert.doesNotMatch(source, /href=\{`tel:/);
+});
+
+test('presents Lodestar without the three removed archive projects', () => {
+  assert.match(source, /Lodestar/);
+  for (const removedId of ['self-kvm', 'stock-tracker', 'edge-ai-map']) {
+    assert.doesNotMatch(contentSource, new RegExp(`id: '${removedId}'`));
+  }
+});
+
+test('uses an accessible icon-only language control', () => {
+  assert.match(navbarSource, /LanguageIcon/);
+  assert.match(navbarSource, /<LanguageIcon/);
+  assert.doesNotMatch(navbarSource, /\{isChinese \? 'EN' : '中文'\}/);
+});
+
+test('uses subject-specific SVG illustrations for featured projects', () => {
+  for (const illustration of ['AutomotiveIllustration', 'PipelineIllustration', 'KnowledgeIllustration']) {
+    assert.match(projectsSource, new RegExp(illustration));
+  }
 });
