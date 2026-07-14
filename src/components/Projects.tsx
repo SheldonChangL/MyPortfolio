@@ -1,142 +1,112 @@
-import { useTranslation } from 'react-i18next';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
-import ScrollArrow from './ScrollArrow';
-import portfolioLogo from '../assets/logo.png';
+import { useTranslation } from 'react-i18next';
+import { featuredProjects, productProjects, type PortfolioProject } from '../content';
 
-interface Project {
-    nameKey: string;
-    descriptionKey: string;
-    architectureKey: string;
-    technologies: string[];
-    link: string;
-    image: string;
-    colSpan: string;
-}
+const AutomotiveIllustration = () => (
+  <svg viewBox="0 0 320 180" focusable="false">
+    <path className="visual-frame" d="M28 142V82C58 46 103 28 160 28s102 18 132 54v60" />
+    <path className="visual-frame" d="M18 142h284M160 30v112" />
+    <rect className="visual-primary" x="52" y="61" width="92" height="58" rx="4" />
+    <rect className="visual-primary" x="176" y="61" width="92" height="58" rx="4" />
+    <path className="visual-detail" d="m91 78 24 13-24 13V78Zm124 0 24 13-24 13V78Z" />
+    <path className="visual-primary" d="M41 150c7-23 23-34 47-34h20c24 0 40 11 47 34M165 150c7-23 23-34 47-34h20c24 0 40 11 47 34" />
+    <path className="visual-detail" d="M146 145h28l9 18h-46l9-18Z" />
+    <circle className="visual-node" cx="160" cy="154" r="3" />
+  </svg>
+);
+
+const PipelineIllustration = () => (
+  <svg viewBox="0 0 320 180" focusable="false">
+    <path className="visual-frame" d="M24 24h272v132H24z" />
+    <path className="visual-primary" d="M42 55h58v70H42zM132 42h58v42h-58zM132 105h58v32h-58zM222 70h58v42h-58z" />
+    <path className="visual-detail" d="M100 90h22m-7-7 7 7-7 7M190 63h22m-7-7 7 7-7 7M190 121h14c10 0 18-8 18-18v-4" />
+    <path className="visual-detail" d="M54 71h34M54 81h25M54 91h30" />
+    <text className="visual-label" x="146" y="67">PRD</text>
+    <text className="visual-label" x="141" y="126">ARCH</text>
+    <text className="visual-label" x="234" y="96">SHIP</text>
+    <circle className="visual-node" cx="122" cy="90" r="3" />
+    <circle className="visual-node" cx="212" cy="63" r="3" />
+  </svg>
+);
+
+const KnowledgeIllustration = () => (
+  <svg viewBox="0 0 320 180" focusable="false">
+    <path className="visual-frame" d="M28 30h264v126H28z" />
+    <path className="visual-primary" d="M48 62c36-10 67-3 92 20v61c-25-23-56-30-92-20V62Zm184 0c-36-10-67-3-92 20v61c25-23 56-30 92-20V62Z" />
+    <path className="visual-detail" d="M64 80c22-4 42 0 60 12M64 94c22-4 42 0 60 12M216 80c-22-4-42 0-60 12M216 94c-22-4-42 0-60 12" />
+    <ellipse className="visual-primary" cx="260" cy="46" rx="26" ry="9" />
+    <path className="visual-primary" d="M234 46v32c0 5 12 9 26 9s26-4 26-9V46M234 62c0 5 12 9 26 9s26-4 26-9" />
+    <circle className="visual-primary" cx="76" cy="42" r="16" />
+    <path className="visual-primary" d="m87 53 14 14" />
+    <circle className="visual-node" cx="140" cy="82" r="3" />
+  </svg>
+);
+
+const ProjectGlyph = ({ visual }: Pick<PortfolioProject, 'visual'>) => (
+  <div className="project-glyph" aria-hidden="true">
+    {visual === 'automotive' && <AutomotiveIllustration />}
+    {visual === 'pipeline' && <PipelineIllustration />}
+    {visual === 'knowledge' && <KnowledgeIllustration />}
+  </div>
+);
 
 const Projects = () => {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
-    const projectData: Project[] = [
-        {
-            nameKey: 'bentleyProjectName',
-            descriptionKey: 'bentleyProjectDescription',
-            architectureKey: 'bentleyProjectArchitecture',
-            technologies: ['Angular', 'Node.js', 'Yocto Linux', 'WebSocket'],
-            link: 'https://www.whichcar.com.au/news/bentley-rear-seats-entertainment-system',
-            image: 'https://s1.cdn.autoevolution.com/images/news/gallery/bentley-unveils-new-entertainment-system-so-you-can-netflix-and-chill-in-your-bentayga_2.jpg',
-            colSpan: 'md:col-span-2',
-        },
-        {
-            nameKey: 'koreanReadyProjectName',
-            descriptionKey: 'koreanReadyProjectDescription',
-            architectureKey: 'koreanReadyProjectArchitecture',
-            technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'Hilt'],
-            link: 'https://play.google.com/store/apps/details?id=chang.sllj.koreanready',
-            image: '/korean-ready-icon.png',
-            colSpan: 'md:col-span-1',
-        },
-        {
-            nameKey: 'vigorplusProjectName',
-            descriptionKey: 'vigorplusProjectDescription',
-            architectureKey: 'vigorplusProjectArchitecture',
-            technologies: ['Android', 'Kotlin', 'RTSP', 'VLC'],
-            link: 'https://play.google.com/store/apps/details?id=com.jetopto.vigorplus.products&hl=zh_TW',
-            image: 'https://play-lh.googleusercontent.com/AZ89SOsTvmON-9iYCFKKknSRN5jJIw8zbn8JRv1Ahcg1034Z6oq4TmMl26TKTB7d6vs=w240-h480-rw', // 建議檢查這個連結是否有效，若無效請換圖
-            colSpan: 'md:col-span-1',
-        },
-        {
-            nameKey: 'assetyProjectName',
-            descriptionKey: 'assetyProjectDescription',
-            architectureKey: 'assetyProjectArchitecture',
-            technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'SQLCipher', 'Room'],
-            link: 'https://play.google.com/store/apps/details?id=chang.sllj.homeassetkeeper',
-            image: 'https://raw.githubusercontent.com/SheldonChangL/Assety-app/main/sotre_assets/feature_graphic.png',
-            colSpan: 'md:col-span-1',
-        },
-        {
-            nameKey: 'portfolioProjectName',
-            descriptionKey: 'portfolioProjectDescription',
-            architectureKey: 'portfolioProjectArchitecture',
-            technologies: ['React', 'Vite', 'Tailwind', 'CI/CD'],
-            link: 'https://github.com/sheldonchangl/myportfolio',
-            image: portfolioLogo,
-            colSpan: 'md:col-span-1',
-        },
-    ];
+  return (
+    <section id="projects" className="section projects-section" aria-labelledby="projects-title">
+      <div className="section-heading project-heading">
+        <p className="section-index">02 / {t('selectedWork')}</p>
+        <h2 id="projects-title">{t('selectedWork')}</h2>
+        <p>{t('projectsIntro')}</p>
+      </div>
 
-    return (
-        <section id="projects" className="py-24 bg-[#1a1614]">
-            <div className="container mx-auto px-6">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-16">
-                    <div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                            {t('projects')}
-                        </h2>
-                        <p className="text-stone-400 max-w-xl">
-                            Selected works showcasing full-stack capabilities and system architecture design.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Bento Grid Layout */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {projectData.map((project, index) => (
-                        <a
-                            key={index}
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`
-                                group relative overflow-hidden rounded-2xl bg-stone-900 border border-stone-800
-                                hover:border-amber-500/50 transition-all duration-300 ${project.colSpan}
-                            `}
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent z-10" />
-
-                            {/* Image Background with Zoom Effect */}
-                            <img
-                                src={project.image}
-                                alt={t(project.nameKey)}
-                                className="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700 ease-out opacity-60 group-hover:opacity-40"
-                            />
-
-                            <div className="relative z-20 p-8 h-full flex flex-col justify-end">
-                                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h3 className="text-2xl font-bold text-white">
-                                            {t(project.nameKey)}
-                                        </h3>
-                                        <div className="p-2 bg-white/10 rounded-full backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <ArrowUpRightIcon className="w-5 h-5 text-white" />
-                                        </div>
-                                    </div>
-
-                                    <p className="text-stone-300 mb-4 line-clamp-2 group-hover:line-clamp-none transition-all">
-                                        {t(project.descriptionKey)}
-                                    </p>
-
-                                    <div className="flex flex-wrap gap-2 mt-4">
-                                        {project.technologies.map((tech, i) => (
-                                            <span
-                                                key={i}
-                                                className="px-3 py-1 text-xs font-mono text-indigo-300 bg-indigo-500/10 rounded-full border border-indigo-500/20"
-                                            >
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </a>
-                    ))}
-                </div>
+      <div className="featured-projects">
+        {featuredProjects.map((project, index) => (
+          <a
+            id={project.id}
+            className="featured-project"
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            key={project.id}
+          >
+            <span className="project-number">0{index + 1}</span>
+            <div className="project-copy">
+              <p>{project.technologies.join(' / ')}</p>
+              <h3>{t(project.nameKey)}</h3>
+              <p className="project-description">{t(project.descriptionKey)}</p>
+              {project.architectureKey && <p className="project-architecture">{t(project.architectureKey)}</p>}
             </div>
+            <ProjectGlyph visual={project.visual} />
+            <ArrowUpRightIcon className="project-arrow" aria-hidden="true" />
+            <span className="sr-only"> — {t('viewProject')}</span>
+          </a>
+        ))}
+      </div>
 
-            <div className="relative h-20 mt-10">
-                <ScrollArrow href="#hero" direction="up" />
-            </div>
-        </section>
-    );
+      <div id="products-platforms" className="project-archive">
+        <div className="archive-heading">
+          <p className="section-index">03</p>
+          <h3>{t('projectArchive')}</h3>
+        </div>
+        <div className="archive-list">
+          {productProjects.map((project) => (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" key={project.id}>
+              <div>
+                <h4>{t(project.nameKey)}</h4>
+                <p>{t(project.descriptionKey)}</p>
+              </div>
+              <ul aria-label="Technologies">
+                {project.technologies.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
+              </ul>
+              <ArrowUpRightIcon aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Projects;
