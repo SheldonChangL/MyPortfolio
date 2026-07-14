@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { contact } from '../content';
 import BlueprintGraphic from './BlueprintGraphic';
 
 const Hero = () => {
@@ -18,7 +19,7 @@ const Hero = () => {
         <p className="hero-summary">{t('heroSubtitle')}</p>
         <div className="hero-actions">
           <a className="primary-link" href="#projects">{t('selectedWork')} <span aria-hidden="true">↘</span></a>
-          <a className="text-link" href={`mailto:ebscream4me@gmail.com`}>{t('contact')}</a>
+          <a className="text-link" href={`mailto:${contact.email}`}>{t('contact')}</a>
         </div>
       </div>
 

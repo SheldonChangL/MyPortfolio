@@ -1,3 +1,4 @@
+import { LanguageIcon } from '@heroicons/react/24/outline';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -45,9 +46,13 @@ const Navbar = ({ isScrolled, activeSection }: NavbarProps) => {
       </nav>
 
       <div className="header-actions">
-        <button className="language-toggle" type="button" onClick={toggleLanguage}>
-          <span className="sr-only">Change language to {isChinese ? 'English' : '中文'}</span>
-          {isChinese ? 'EN' : '中文'}
+        <button
+          aria-label={`Change language to ${isChinese ? 'English' : '中文'}`}
+          className="language-toggle"
+          type="button"
+          onClick={toggleLanguage}
+        >
+          <LanguageIcon aria-hidden="true" />
         </button>
         <details className="mobile-menu">
           <summary>Index</summary>
