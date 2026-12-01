@@ -29,7 +29,7 @@ const companies: Company[] = [
           'responsibility_manager_1', 'responsibility_manager_2',
           'responsibility_manager_3', 'responsibility_manager_4',
         ],
-        technologies: ['Product Planning', 'Architecture', 'Firmware / App / Cloud', 'AWS', 'AI-assisted Delivery'],
+        technologies: ['Product Planning', 'Architecture', 'App / Backend / Cloud', 'AWS', 'AI-assisted Delivery'],
       },
       {
         titleKey: 'jobTitle_am',
