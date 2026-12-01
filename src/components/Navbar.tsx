@@ -1,70 +1,42 @@
-import { LanguageIcon } from '@heroicons/react/24/outline';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-
-interface NavbarProps {
-  isScrolled: boolean;
-  activeSection: string;
-}
+import { rememberLanguage } from '../i18n';
 
 const navItems = [
-  { href: '#projects', id: 'projects', labelKey: 'selectedWork' },
-  { href: '#experience', id: 'experience', labelKey: 'experience' },
-  { href: '#about', id: 'about', labelKey: 'about' },
-  { href: '#contact', id: 'contact', labelKey: 'contact' },
+  ['projects', 'projects'],
+  ['about', 'about'],
+  ['experience', 'experience'],
+  ['contact', 'contact'],
 ];
 
-const Navbar = ({ isScrolled, activeSection }: NavbarProps) => {
+export default function Navbar() {
   const { t, i18n } = useTranslation();
-  const isChinese = i18n.resolvedLanguage === 'zh';
-
-  useEffect(() => {
-    document.documentElement.lang = isChinese ? 'zh-Hant' : 'en';
-  }, [isChinese]);
+  const targetLanguage = i18n.resolvedLanguage === 'zh' ? 'en' : 'zh';
 
   const toggleLanguage = () => {
-    void i18n.changeLanguage(isChinese ? 'en' : 'zh');
+    void i18n.changeLanguage(targetLanguage);
+    rememberLanguage(targetLanguage);
   };
 
   return (
-    <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
-      <a href="#hero" className="wordmark" aria-label={`${t('name')} — home`}>
-        <span className="wordmark-mark" aria-hidden="true">SC</span>
-        <span className="wordmark-copy">WLC / 2026</span>
-      </a>
-
-      <nav className="desktop-nav" aria-label="Primary navigation">
-        {navItems.map((item) => (
-          <a
-            key={item.id}
-            href={item.href}
-            aria-current={activeSection === item.id ? 'location' : undefined}
-          >
-            {t(item.labelKey)}
-          </a>
-        ))}
-      </nav>
-
-      <div className="header-actions">
-        <button
-          aria-label={`Change language to ${isChinese ? 'English' : '中文'}`}
-          className="language-toggle"
-          type="button"
-          onClick={toggleLanguage}
-        >
-          <LanguageIcon aria-hidden="true" />
-        </button>
-        <details className="mobile-menu">
-          <summary>Index</summary>
-          <nav aria-label="Mobile navigation">
-            {navItems.map((item) => (
-              <a key={item.id} href={item.href}>{t(item.labelKey)}</a>
-            ))}
-          </nav>
-        </details>
+    <header className="view-header">
+      <div className="wrap nav-inner">
+        <a href="#hero" className="brand" lang="en">
+          Sheldon Chang<span aria-hidden="true">.</span>
+        </a>
+        <nav aria-label={t('portfolioNavigation')}>
+          {navItems.map(([id, label]) => (
+            <a key={id} href={`#${id}`}>{t(label)}</a>
+          ))}
+        </nav>
+        <div className="view-actions">
+          <button className="mode-link" type="button" lang={targetLanguage === 'zh' ? 'zh-Hant' : 'en'} onClick={toggleLanguage}>
+            {targetLanguage === 'zh' ? '繁體中文' : 'English'}
+          </button>
+          <button className="mode-link print-button" type="button" onClick={() => window.print()}>
+            {t('printPortfolio')}
+          </button>
+        </div>
       </div>
     </header>
   );
-};
-
-export default Navbar;
+}
