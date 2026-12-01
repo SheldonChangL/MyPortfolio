@@ -11,7 +11,6 @@ export interface PortfolioProject {
 
 export const contact = {
   email: 'sheldonlikescats@gmail.com',
-  // Phone intentionally not rendered: 0905-560-308
 };
 
 export const promotionDate = '2026-07';
