@@ -52,8 +52,8 @@ test('preserves the three AMI projects', () => {
 test('shows email while keeping the phone number out of rendered contact data', () => {
   assert.match(source, /sheldonlikescats@gmail\.com/);
   assert.doesNotMatch(source, /ebscream4me@gmail\.com/);
-  assert.match(source, /Phone intentionally not rendered/);
   assert.doesNotMatch(source, /href=\{`tel:/);
+  assert.doesNotMatch(source, /09\d{2}-?\d{3}-?\d{3}/);
 });
 
 test('presents Lodestar without the three removed archive projects', () => {

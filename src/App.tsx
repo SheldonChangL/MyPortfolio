@@ -14,6 +14,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = t('portfolioTitle');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('metaDescription'));
   }, [language, t]);
 
   useEffect(() => {
