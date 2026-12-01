@@ -6,8 +6,9 @@ interface Role {
   start: string;
   end?: string;
   responsibilityKeys?: string[];
+  contributionKeys?: string[];
   technologies?: string[];
-  projectKeys?: Array<{ name: string; role: string; description: string; technologies: string[] }>;
+  projectKeys?: Array<{ name: string; role: string; technologies: string[] }>;
 }
 
 interface Company {
@@ -28,7 +29,7 @@ const companies: Company[] = [
           'responsibility_manager_1', 'responsibility_manager_2',
           'responsibility_manager_3', 'responsibility_manager_4',
         ],
-        technologies: ['Product Planning', 'Architecture', 'App / Web / Backend', 'AWS', 'CI/CD'],
+        technologies: ['Product Planning', 'Architecture', 'Firmware / App / Cloud', 'AWS', 'AI-assisted Delivery'],
       },
       {
         titleKey: 'jobTitle_am',
@@ -38,6 +39,7 @@ const companies: Company[] = [
           'responsibility_am_1', 'responsibility_am_2',
           'responsibility_am_3', 'responsibility_am_4',
         ],
+        contributionKeys: ['contribution_am_1', 'contribution_am_2'],
         technologies: ['AWS', 'Node.js', 'EC2', 'Nginx', 'Express.js', 'PM2', 'TypeScript'],
       },
       {
@@ -60,9 +62,9 @@ const companies: Company[] = [
       start: '2013-11',
       end: '2017-11',
       projectKeys: [
-        { name: 'project_Ami_1', role: 'role_Ami_1', description: 'description_Ami_1', technologies: ['Java', 'SpringMVC', 'MySQL', 'MongoDB', 'EWS API'] },
-        { name: 'project_Ami_2', role: 'role_Ami_2', description: 'description_Ami_2', technologies: ['Java', 'Android Framework'] },
-        { name: 'project_Ami_3', role: 'role_Ami_3', description: 'description_Ami_3', technologies: ['Java', 'Android Studio'] },
+        { name: 'project_Ami_2', role: 'role_Ami_2', technologies: ['Java', 'Android Framework'] },
+        { name: 'project_Ami_3', role: 'role_Ami_3', technologies: ['Java', 'Android Studio'] },
+        { name: 'project_Ami_1', role: 'role_Ami_1', technologies: ['Java', 'SpringMVC', 'MySQL', 'MongoDB'] },
       ],
     }],
   },
@@ -109,14 +111,21 @@ export default function Experience() {
                     </ul>
                   )}
 
+                  {role.contributionKeys && (
+                    <>
+                      <h5 className="list-label">{t('contributionsLabel')}</h5>
+                      <ul className="responsibility-list">
+                        {role.contributionKeys.map((key) => <li key={key}>{t(key)}</li>)}
+                      </ul>
+                    </>
+                  )}
+
                   {role.projectKeys && (
                     <div className="early-projects">
                       {role.projectKeys.map((project) => (
                         <article key={project.name}>
                           <h5>{t(project.name)}</h5>
-                          <p className="position">{t(project.role)}</p>
-                          <p>{t(project.description)}</p>
-                          <p>{project.technologies.join(' · ')}</p>
+                          <p><span className="position">{t(project.role)}</span> · {project.technologies.join(' · ')}</p>
                         </article>
                       ))}
                     </div>

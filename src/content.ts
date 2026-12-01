@@ -2,11 +2,13 @@ export interface PortfolioProject {
   id: string;
   nameKey: string;
   descriptionKey: string;
+  categoryKey?: string;
+  ownershipKey?: string;
+  outcomeKey?: string;
   architectureKey?: string;
   technologies: string[];
-  link: string;
-  featured?: boolean;
-  visual: 'automotive' | 'pipeline' | 'knowledge' | 'product' | 'systems' | 'data';
+  link?: string;
+  linkLabelKey?: 'linkProductSite' | 'linkSource' | 'linkPress' | 'linkStore';
 }
 
 export const contact = {
@@ -17,34 +19,38 @@ export const promotionDate = '2026-07';
 
 export const featuredProjects: PortfolioProject[] = [
   {
-    id: 'automotive-experience',
-    nameKey: 'bentleyProjectName',
-    descriptionKey: 'bentleyProjectDescription',
-    architectureKey: 'bentleyProjectArchitecture',
-    technologies: ['Angular', 'Node.js', 'Yocto Linux', 'WebSocket', 'MCU'],
-    link: 'https://www.whichcar.com.au/news/bentley-rear-seats-entertainment-system',
-    featured: true,
-    visual: 'automotive',
+    id: 'guardian-halo',
+    nameKey: 'guardianHaloProjectName',
+    descriptionKey: 'guardianHaloProjectDescription',
+    categoryKey: 'automotiveDelivery',
+    ownershipKey: 'guardianHaloProjectOwnership',
+    outcomeKey: 'guardianHaloProjectOutcome',
+    architectureKey: 'guardianHaloProjectArchitecture',
+    technologies: ['RTL8735B', 'Android / Kotlin', 'Node.js / Express', 'PostgreSQL', 'AWS', 'Signed OTA'],
+    link: 'https://halo.vigorplus-design.com',
+    linkLabelKey: 'linkProductSite',
   },
   {
     id: 'ai-delivery-systems',
-    nameKey: 'aiFactoryProjectName',
-    descriptionKey: 'aiFactoryProjectDescription',
-    architectureKey: 'aiFactoryProjectArchitecture',
-    technologies: ['Next.js', 'FastAPI', 'LangGraph', 'AI Agents', 'Jira / GitHub'],
-    link: 'https://github.com/SheldonChangL/ai-requirements-factory',
-    featured: true,
-    visual: 'pipeline',
+    nameKey: 'aiDeliveryProjectName',
+    descriptionKey: 'aiDeliveryProjectDescription',
+    categoryKey: 'aiDeliverySystems',
+    ownershipKey: 'aiDeliveryProjectOwnership',
+    outcomeKey: 'aiDeliveryProjectOutcome',
+    architectureKey: 'aiDeliveryProjectArchitecture',
+    technologies: ['Claude Code', 'Codex', 'MCP', 'Rust', 'Hooks', 'Multi-agent'],
+    link: 'https://github.com/SheldonChangL/serialwarden',
+    linkLabelKey: 'linkSource',
   },
   {
-    id: 'knowledge-platform',
-    nameKey: 'jetBookProjectName',
-    descriptionKey: 'jetBookProjectDescription',
-    architectureKey: 'jetBookProjectArchitecture',
-    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'pgvector', 'RAG'],
-    link: 'https://github.com/SheldonChangL/JetBook',
-    featured: true,
-    visual: 'knowledge',
+    id: 'automotive-experience',
+    nameKey: 'bentleyProjectName',
+    descriptionKey: 'bentleyProjectDescription',
+    categoryKey: 'automotiveExperience',
+    architectureKey: 'bentleyProjectArchitecture',
+    technologies: ['Angular', 'Node.js', 'Yocto Linux', 'WebSocket', 'MCU'],
+    link: 'https://www.whichcar.com.au/news/bentley-rear-seats-entertainment-system',
+    linkLabelKey: 'linkPress',
   },
 ];
 
@@ -56,7 +62,7 @@ export const productProjects: PortfolioProject[] = [
     architectureKey: 'koreanReadyProjectArchitecture',
     technologies: ['Android', 'Kotlin', 'Jetpack Compose', 'Hilt'],
     link: 'https://play.google.com/store/apps/details?id=chang.sllj.koreanready',
-    visual: 'product',
+    linkLabelKey: 'linkStore',
   },
   {
     id: 'vigorplus',
@@ -65,7 +71,7 @@ export const productProjects: PortfolioProject[] = [
     architectureKey: 'vigorplusProjectArchitecture',
     technologies: ['Android', 'Kotlin', 'RTSP', 'VLC'],
     link: 'https://play.google.com/store/apps/details?id=com.jetopto.vigorplus.products&hl=zh_TW',
-    visual: 'automotive',
+    linkLabelKey: 'linkStore',
   },
   {
     id: 'assety',
@@ -74,7 +80,21 @@ export const productProjects: PortfolioProject[] = [
     architectureKey: 'assetyProjectArchitecture',
     technologies: ['Android', 'Kotlin', 'SQLCipher', 'Room'],
     link: 'https://play.google.com/store/apps/details?id=chang.sllj.homeassetkeeper',
-    visual: 'product',
+    linkLabelKey: 'linkStore',
+  },
+  {
+    id: 'lodestar',
+    nameKey: 'aiFactoryProjectName',
+    descriptionKey: 'aiFactoryProjectDescription',
+    architectureKey: 'aiFactoryProjectArchitecture',
+    technologies: ['Next.js', 'FastAPI', 'LangGraph', 'AI Agents', 'Jira / GitHub'],
+  },
+  {
+    id: 'jetbook',
+    nameKey: 'jetBookProjectName',
+    descriptionKey: 'jetBookProjectDescription',
+    architectureKey: 'jetBookProjectArchitecture',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'pgvector', 'RAG'],
   },
   {
     id: 'portfolio',
@@ -83,6 +103,6 @@ export const productProjects: PortfolioProject[] = [
     architectureKey: 'portfolioProjectArchitecture',
     technologies: ['React', 'Vite', 'TypeScript', 'CI/CD'],
     link: 'https://github.com/SheldonChangL/MyPortfolio',
-    visual: 'systems',
+    linkLabelKey: 'linkSource',
   },
 ];
