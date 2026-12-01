@@ -1,19 +1,55 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-// import LanguageDetector from 'i18next-browser-languagedetector';
+type PortfolioLanguage = 'en' | 'zh';
+const languageKey = 'portfolio.language';
+
+function normalizeLanguage(value: string | null): PortfolioLanguage | undefined {
+    if (value === 'en') return 'en';
+    if (value === 'zh' || value === 'zh-Hant') return 'zh';
+}
+
+function initialLanguage(): PortfolioLanguage {
+    const fromUrl = normalizeLanguage(new URLSearchParams(window.location.search).get('lang'));
+    if (fromUrl) return fromUrl;
+    try {
+        return normalizeLanguage(window.localStorage.getItem(languageKey)) ?? 'en';
+    } catch {
+        return 'en';
+    }
+}
+
+export function rememberLanguage(language: PortfolioLanguage) {
+    try {
+        window.localStorage.setItem(languageKey, language);
+    } catch {
+        // The URL still carries the language when storage is unavailable.
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', language);
+    window.history.replaceState(window.history.state, '', url);
+}
 
 i18n
-    // .use(LanguageDetector)
     .use(initReactI18next)
     .init({
         debug: false,
         fallbackLng: 'en',
+        lng: initialLanguage(),
         interpolation: {
             escapeValue: false,
         },
         resources: {
             en: {
                 translation: {
+                    portfolioTitle: 'Sheldon Chang | Software Engineering Portfolio',
+                    portfolioNavigation: 'Portfolio navigation',
+                    skipToContent: 'Skip to main content',
+                    printPortfolio: 'Print',
+                    portraitAlt: 'Portrait of Wen Lung Chang',
+                    projectArchitecture: 'Architecture and implementation',
+                    projectSource: 'Open project source',
+                    knowledgePlatform: 'Knowledge platform',
+                    backToTop: 'Back to top',
                     about: 'How I Lead',
                     aboutTitle: 'How I Lead',
                     aboutEyebrow: 'Operating System',
@@ -108,7 +144,7 @@ i18n
                     koreanReadyProjectArchitecture: 'A native Android app built with Kotlin and Jetpack Compose, backed by Room, WorkManager, Hilt, and a structured offline curriculum. It combines guided Hangul training, vocabulary retention, role-play dialogue practice, and progress tracking into one learning flow designed for practical everyday Korean.',
                     portfolioProjectName: "My Portfolio Website",
                     portfolioProjectDescription: "A personal portfolio website to showcase my skills and experience, built with React and Vite.",
-                    portfolioProjectArchitecture: "This portfolio is a single-page application built with React, TypeScript, and Vite, styled with Tailwind CSS. It is automatically deployed to Firebase Hosting via a CI/CD pipeline using GitHub Actions. The workflow triggers on pushes to the main branch, installing dependencies, building the project, and deploying it.",
+                    portfolioProjectArchitecture: "This portfolio is a single-page application built with React, TypeScript, and Vite, styled with CSS. It is automatically deployed to Firebase Hosting via a CI/CD pipeline using GitHub Actions. The workflow triggers on pushes to the main branch, installing dependencies, building the project, and deploying it.",
                     vigorplusProjectName: 'VigorPlus App',
                     vigorplusProjectDescription: 'An application designed for JET Optoelectronics\' automotive electronic products, allowing users to connect to dashcams for real-time viewing, playback, and settings configuration.',
                     vigorplusProjectArchitecture: 'A native Android application developed in Kotlin with a modularized DVR component. It utilizes VLC for playing RTSP streams, enabling real-time viewing and playback of recorded files.',
@@ -131,6 +167,15 @@ i18n
             },
             zh: {
                 translation: {
+                    portfolioTitle: '張文龍｜軟體工程作品集',
+                    portfolioNavigation: '作品集導覽',
+                    skipToContent: '跳至主要內容',
+                    printPortfolio: '列印',
+                    portraitAlt: '張文龍肖像',
+                    projectArchitecture: '技術架構與實作',
+                    projectSource: '開啟專案來源',
+                    knowledgePlatform: '知識平台',
+                    backToTop: '回到頂部',
                     about: '管理方式',
                     aboutTitle: '我的管理方式',
                     aboutEyebrow: '工作系統',
@@ -225,7 +270,7 @@ i18n
                     koreanReadyProjectArchitecture: '以 Kotlin 與 Jetpack Compose 開發的原生 Android 應用程式，核心技術包含 Room、WorkManager、Hilt 與結構化離線課程內容。它將韓文字母訓練、單字記憶、情境角色對話與進度追蹤整合在同一個學習流程中，目標是幫助使用者更快建立實際可用的韓語能力。',
                     portfolioProjectName: "個人作品集網站",
                     portfolioProjectDescription: "一個用於展示我的技能和經驗的個人作品集網站，使用 React 和 Vite 開發。",
-                    portfolioProjectArchitecture: "此作品集是使用 React、TypeScript 和 Vite 建立的單頁應用程式，並以 Tailwind CSS 進行樣式設計。它透過 GitHub Actions 的 CI/CD 流程自動部署到 Firebase Hosting。此工作流程會在推送到 main 分支時觸發，自動安裝依賴、建置專案並進行部署。",
+                    portfolioProjectArchitecture: "此作品集是使用 React、TypeScript 和 Vite 建立的單頁應用程式，並以 CSS 進行樣式設計。它透過 GitHub Actions 的 CI/CD 流程自動部署到 Firebase Hosting。此工作流程會在推送到 main 分支時觸發，自動安裝依賴、建置專案並進行部署。",
                     vigorplusProjectName: 'VigorPlus App',
                     vigorplusProjectDescription: '專為凱銳光電旗下車用電子產品設計的應用程式，讓使用者能連接行車紀錄器等設備，進行即時影像觀看、回放與設定。',
                     vigorplusProjectArchitecture: '這是一款以 Kotlin 開發的原生 Android 應用程式，並將 DVR 功能模組化。它利用 VLC 播放器來處理 RTSP 串流，實現了即時影像觀看和已錄製檔案的回放功能。',

@@ -20,6 +20,7 @@ const source = [
 const contentSource = readFileSync(new URL('../src/content.ts', import.meta.url), 'utf8');
 const navbarSource = readFileSync(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8');
 const projectsSource = readFileSync(new URL('../src/components/Projects.tsx', import.meta.url), 'utf8');
+const experienceSource = readFileSync(new URL('../src/components/Experience.tsx', import.meta.url), 'utf8');
 
 test('keeps the verified manager title and promotion date', () => {
   assert.match(source, /Software Engineering Manager/);
@@ -62,14 +63,25 @@ test('presents Lodestar without the three removed archive projects', () => {
   }
 });
 
-test('uses an accessible icon-only language control', () => {
-  assert.match(navbarSource, /LanguageIcon/);
-  assert.match(navbarSource, /<LanguageIcon/);
-  assert.doesNotMatch(navbarSource, /\{isChinese \? 'EN' : '中文'\}/);
+test('provides a labelled language control in the destination language', () => {
+  assert.match(navbarSource, /i18n\.changeLanguage\(targetLanguage\)/);
+  assert.match(navbarSource, /lang=\{targetLanguage === 'zh' \? 'zh-Hant' : 'en'\}/);
+  assert.match(navbarSource, /繁體中文/);
+  assert.match(navbarSource, /English/);
 });
 
-test('uses subject-specific SVG illustrations for featured projects', () => {
-  for (const illustration of ['AutomotiveIllustration', 'PipelineIllustration', 'KnowledgeIllustration']) {
-    assert.match(projectsSource, new RegExp(illustration));
+test('uses the verified source data for both portfolio groups and offers expandable architecture', () => {
+  assert.match(projectsSource, /featuredProjects\.map/);
+  assert.match(projectsSource, /productProjects\.map/);
+  assert.match(projectsSource, /<details className="case-detail">/);
+  assert.match(projectsSource, /t\(architectureKey\)/);
+});
+
+test('preserves all four employment roles and recorded dates', () => {
+  for (const role of ['manager', 'am', 'sse', 'se']) {
+    assert.match(experienceSource, new RegExp(`titleKey: 'jobTitle_${role}'`));
+  }
+  for (const date of ['2021-07', '2017-11', '2013-11']) {
+    assert.match(experienceSource, new RegExp(date));
   }
 });

@@ -1,20 +1,21 @@
 import { useTranslation } from 'react-i18next';
 import { contact } from '../content';
 
-const Contact = () => {
+export default function Contact() {
   const { t } = useTranslation();
 
   return (
-    <footer id="contact" className="contact-section" aria-labelledby="contact-title">
-      <p className="section-index">05 / {t('contact')}</p>
-      <div>
-        <h2 id="contact-title">{t('contactTitle')}</h2>
-        <p>{t('contactCopy')}</p>
+    <footer id="contact" aria-labelledby="contact-title">
+      <div className="wrap contact">
+        <div>
+          <h2 id="contact-title">{t('contactTitle')}</h2>
+          <p>{t('contactCopy')}</p>
+          <a className="primary-link" href={`mailto:${contact.email}`}>
+            {contact.email} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <a className="text-link back-top" href="#hero">{t('backToTop')} <span aria-hidden="true">↑</span></a>
       </div>
-      <a href={`mailto:${contact.email}`}>{contact.email}<span aria-hidden="true">↗</span></a>
-      <small>© 2026 Wen Lung Chang · Taipei, Taiwan</small>
     </footer>
   );
-};
-
-export default Contact;
+}
