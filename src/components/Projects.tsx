@@ -2,15 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { featuredProjects, productProjects } from '../content';
 import type { PortfolioProject } from '../content';
 
-const featuredCategories: Record<string, string> = {
-  'automotive-experience': 'automotiveExperience',
-  'ai-delivery-systems': 'aiDeliverySystems',
-  'knowledge-platform': 'knowledgePlatform',
-};
-
 function ProjectDetails({ project }: { project: PortfolioProject }) {
   const { t } = useTranslation();
-  const { nameKey, architectureKey, technologies, link } = project;
+  const { nameKey, architectureKey, technologies, link, linkLabelKey } = project;
+  const linkLabel = t(linkLabelKey ?? 'linkSource');
 
   return (
     <>
@@ -24,10 +19,12 @@ function ProjectDetails({ project }: { project: PortfolioProject }) {
           </ul>
         </div>
       </details>
-      <a className="source-link" href={link} target="_blank" rel="noopener noreferrer"
-        aria-label={`${t('projectSource')} · ${t(nameKey)}`}>
-        {t('projectSource')} <span aria-hidden="true">↗</span>
-      </a>
+      {link && (
+        <a className="source-link" href={link} target="_blank" rel="noopener noreferrer"
+          aria-label={`${linkLabel} · ${t(nameKey)}`}>
+          {linkLabel} <span aria-hidden="true">↗</span>
+        </a>
+      )}
     </>
   );
 }
@@ -47,9 +44,25 @@ export default function Projects() {
             <article id={project.id} className="chapter" key={project.id}>
               <div className="chapter-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
               <div className="chapter-copy">
-                <p className="meta">{t(featuredCategories[project.id] ?? 'selectedWork')}</p>
+                <p className="meta">{t(project.categoryKey ?? 'selectedWork')}</p>
                 <h3>{t(project.nameKey)}</h3>
                 <p className="chapter-intro">{t(project.descriptionKey)}</p>
+                {(project.ownershipKey || project.outcomeKey) && (
+                  <dl className="case-facts">
+                    {project.ownershipKey && (
+                      <div>
+                        <dt>{t('ownershipLabel')}</dt>
+                        <dd>{t(project.ownershipKey)}</dd>
+                      </div>
+                    )}
+                    {project.outcomeKey && (
+                      <div>
+                        <dt>{t('outcomeLabel')}</dt>
+                        <dd>{t(project.outcomeKey)}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
                 <ProjectDetails project={project} />
               </div>
             </article>

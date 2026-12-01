@@ -85,3 +85,10 @@ test('preserves all four employment roles and recorded dates', () => {
     assert.match(experienceSource, new RegExp(date));
   }
 });
+
+test('leads with the owned product case and avoids links to private repositories', () => {
+  const featured = contentSource.slice(contentSource.indexOf('featuredProjects'), contentSource.indexOf('productProjects'));
+  assert.ok(featured.indexOf("id: 'guardian-halo'") < featured.indexOf("id: 'automotive-experience'"));
+  assert.doesNotMatch(contentSource, /github\.com\/SheldonChangL\/(JetBook|ai-requirements-factory)/);
+  assert.match(projectsSource, /linkLabelKey/);
+});
