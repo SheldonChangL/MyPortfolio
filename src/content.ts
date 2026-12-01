@@ -26,7 +26,7 @@ export const featuredProjects: PortfolioProject[] = [
     ownershipKey: 'guardianHaloProjectOwnership',
     outcomeKey: 'guardianHaloProjectOutcome',
     architectureKey: 'guardianHaloProjectArchitecture',
-    technologies: ['RTL8735B', 'Android / Kotlin', 'Node.js / Express', 'PostgreSQL', 'AWS', 'Signed OTA'],
+    technologies: ['Android / Kotlin', 'Node.js / Express', 'PostgreSQL', 'AWS', 'Signed OTA', 'AI-assisted FW / App integration'],
     link: 'https://halo.vigorplus-design.com',
     linkLabelKey: 'linkProductSite',
   },
